@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-vc-buddy"
+version = "0.1.0"
+description = "Discord voice-channel bridge for Hermes Agent with GPT Realtime speech-to-speech."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Chat",
+]
+dependencies = [
+  "discord.py>=2.7.1",
+  # Pinned comprehensive Discord 2026 DAVE receive stabilization (PR #56); compat.py adds self-RTP and narrow decode guards.
+  "discord-ext-voice-recv @ git+https://github.com/imayhaveborkedit/discord-ext-voice-recv.git@ee160c0f36516927b6214bc9d6babe524016770f",
+  "aiohttp>=3.10.0",
+  "python-dotenv>=1.0.0",
+  "PyNaCl>=1.5.0",
+  "websockets>=15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+]
+stt = [
+  "faster-whisper>=1.1.0",
+]
+
+[project.scripts]
+hermes-vc-buddy = "discord_vc_hermes_bridge.__main__:main"
+discord-vc-bridge-control = "discord_vc_hermes_bridge.supervisor:run_cli"
+
+[project.urls]
+Homepage = "https://github.com/spereless/hermes-vc-buddy"
+Issues = "https://github.com/spereless/hermes-vc-buddy/issues"
+Source = "https://github.com/spereless/hermes-vc-buddy"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

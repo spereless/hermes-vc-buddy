@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime state and private voice data
+.bridge.pid
+*.log
+*.log.*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pcm
+*.wav
+*.mp3
+
+# Local Hermes/project operator state
+.hermes/
+tasks/
+AGENTS.md
+CLAUDE.md
+scripts/join_floor.py
+scripts/force_leave_floor.py
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/

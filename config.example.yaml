@@ -1,0 +1,41 @@
+discord:
+  allowed_guild_ids: []
+  allowed_text_channel_ids: []
+  allowed_voice_channel_ids: []
+  allowed_user_ids: []
+  allowed_role_ids: []
+
+hermes:
+  mode: cli
+  cli_command: "hermes chat -q"
+  timeout_seconds: 180
+  background_queue: true
+
+realtime:
+  provider: openai
+  model: gpt-realtime-2.1
+  voice: cedar
+  send_audio_input: true
+  max_spoken_chars: 900
+  voice_first: true
+  text_fallback: true
+  text_only_when_requested: true
+
+stt:
+  provider: local_whisper
+  model: small.en
+  wake_phrase: "hermes"
+  hotwords: "Hermes"
+  min_utterance_ms: 600
+  cpu_threads: 4
+  max_utterance_seconds: 20
+
+history:
+  sqlite_path: "voice-history.sqlite3"
+  store_commands: true
+  store_spoken_answers: true
+
+safety:
+  require_wake_phrase: true
+  log_raw_audio: false
+  log_secrets: false
