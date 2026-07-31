@@ -5,6 +5,18 @@
 
 Hermes VC Buddy is an experimental Discord voice-channel bridge for [Hermes Agent](https://hermes-agent.nousresearch.com/). It listens for wake-phrase commands, uses local Whisper for the wake gate, sends audio and requests through OpenAI Realtime, and speaks answers back into the channel.
 
+## Demo
+
+Activate Hermes from an allowlisted Discord text channel, then speak with it directly in voice chat.
+
+<p align="center">
+  <img src="docs/images/discord-activation.jpg" alt="Discord message activating Hermes VC Buddy" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/images/voice-channel.jpg" alt="Hermes VC Buddy connected to a Discord voice channel" width="600">
+</p>
+
 ## Features
 
 - Discord voice receive and playback with DAVE/E2EE compatibility
